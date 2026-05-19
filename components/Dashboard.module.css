@@ -1,0 +1,57 @@
+.card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      font-family: sans-serif;
+    }
+    
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    
+    .title {
+      font-size: 18px;
+      font-weight: 600;
+      color: #333;
+    }
+    
+    .badge {
+      background: #fee2e2;
+      color: #ef4444;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    
+    .chartContainer {
+      width: 100%;
+      height: 200px;
+      position: relative;
+    }
+    
+    .svg {
+      width: 100%;
+      height: 100%;
+    }
+    
+    .footer {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 15px;
+      font-size: 12px;
+      color: #666;
+    }
+    
+    .legendItem {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    
+    .dotRed { width: 10px; height: 10px; background: #ef4444; border-radius: 50%; }
