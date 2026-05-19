@@ -22,6 +22,6 @@ export async function registerServiceWorker() {
     
       registration.showNotification(title, {
         body,
-        icon: "/logo.png",
+        icon: "/logo-1.png",
       });
     }

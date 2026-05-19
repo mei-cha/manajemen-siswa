@@ -16,7 +16,7 @@ export default function RootLayout({
   return (
     <html lang="id">
       <body>
-        <RegisterSW />
+        //<RegisterSW />
         <PWAInstallButton />
         {children}
       </body>
