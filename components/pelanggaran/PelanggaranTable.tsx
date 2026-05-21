@@ -110,46 +110,37 @@ export default function PelanggaranTable({ data = [] }: PelanggaranTableProps) {
     window.location.reload();
   };
 
-  // 🔥 INSERT (FIX UTAMA)
   const handleAddSubmit = async () => {
+  try {
     if (!formData.student_id) {
       alert("Pilih siswa dulu!");
       return;
     }
 
-    let imageUrl = null;
-
-    if (formData.bukti_foto) {
-      const file = formData.bukti_foto;
-
-      const fileExt = file.name.split(".").pop();
-
-      const fileName = `${Date.now()}.${fileExt}`;
-
-      const { error: uploadError } = await supabase.storage
-        .from("violation-images")
-        .upload(fileName, file);
-
-      if (uploadError) {
-        console.error(uploadError);
-        alert("Gagal upload gambar");
-        return;
-      }
-
-      const { data: publicUrlData } = supabase.storage
-        .from("violation-images")
-        .getPublicUrl(fileName);
-
-      imageUrl = publicUrlData.publicUrl;
+    if (!formData.tanggal) {
+      alert("Tanggal wajib diisi!");
+      return;
     }
+
+    if (!formData.type) {
+      alert("Jenis pelanggaran wajib diisi!");
+      return;
+    }
+
+    if (!formData.poin) {
+      alert("Poin wajib diisi!");
+      return;
+    }
+
+    const imageUrl = formData.bukti_foto;
 
     const { error } = await supabase
       .from("violations")
       .insert({
-        student_id: formData.student_id, // 🔥 INI PENTING
+        student_id: formData.student_id,
         type: formData.type,
         level: formData.tingkat?.toLowerCase(),
-        points: formData.poin,
+        points: Number(formData.poin),
         date: formData.tanggal,
         location: formData.lokasi,
         description: formData.deskripsi,
@@ -163,10 +154,16 @@ export default function PelanggaranTable({ data = [] }: PelanggaranTableProps) {
       return;
     }
 
-    alert("Berhasil tambah data");
-    setIsAddOpen(false);
+    
+    alert("Berhasil update");
+    setIsEditOpen(false);
     window.location.reload();
-  };
+
+  } catch (err) {
+    console.error(err);
+    alert("Terjadi kesalahan");
+  }
+};
 
   const handleDetail = (id: string) => {
     router.push(`/violation/${id}`);

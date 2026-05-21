@@ -9,8 +9,10 @@ import { compressImage } from "./compressImage";
     onChange: (key: string, value: any) => void;
   }
 
-const TINGKAT_OPTIONS = ["ringan", "sedang", "berat"] as const;
-const MAX_FILE_SIZE = 5 * 1024 * 1024;
+  const TINGKAT_OPTIONS = ["ringan", "sedang", "berat"] as const;
+  const MAX_FILE_SIZE = 5 * 1024 * 1024;
+
+  
 
   export default function FormFieldsPelanggaran({
     data,
@@ -39,7 +41,24 @@ const MAX_FILE_SIZE = 5 * 1024 * 1024;
           "MB"
         );
     
-        onChange("bukti_foto", compressedFile);
+        const formData = new FormData();
+        formData.append("file", compressedFile);
+
+        const response = await fetch("/api/image-pipeline", {
+          method: "POST",
+          body: formData,
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+          throw new Error(result.error || "Upload gagal");
+        }
+
+        console.log("FINAL WEBP:", result);
+
+        // simpan hasil final dari server
+        onChange("bukti_foto", result.imageUrl);
     
       } catch (error) {
         console.error("ERROR COMPRESS:", error);
@@ -177,10 +196,20 @@ const MAX_FILE_SIZE = 5 * 1024 * 1024;
         <label>Foto Bukti</label>
 
         <div className="pelanggaran-upload">
-          <UploadCloud size={32} />
 
-          {data.bukti_foto && (
-            <div>File: {data.bukti_foto.name}</div>
+          {!data.bukti_foto ? (
+            <UploadCloud size={32} />
+          ) : (
+            <img
+              src={data.bukti_foto}
+              alt="Preview"
+              style={{
+                width: 160,
+                height: 160,
+                objectFit: "cover",
+                borderRadius: 12,
+              }}
+            />
           )}
 
           <input
