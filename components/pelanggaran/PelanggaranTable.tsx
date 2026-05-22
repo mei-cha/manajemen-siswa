@@ -40,6 +40,12 @@ export default function PelanggaranTable({ data = [] }: PelanggaranTableProps) {
     return () => clearTimeout(timer);
   }, [search]);
 
+  const getQRCodeUrl = (id: string) => {
+    const detailUrl = `http://localhost:3000/violation/${id}`;
+
+    return `https://api.qrserver.com/v1/create-qr-code/?size=70x70&data=${encodeURIComponent(detailUrl)}`;
+  };
+
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
 
   const [isAddOpen, setIsAddOpen] = useState(false);
@@ -238,6 +244,7 @@ export default function PelanggaranTable({ data = [] }: PelanggaranTableProps) {
               <th>JENIS</th>
               <th>STATUS</th>
               <th>POIN</th>
+              <th>QR</th>
               <th>AKSI</th>
             </tr>
           </thead>
@@ -256,19 +263,28 @@ export default function PelanggaranTable({ data = [] }: PelanggaranTableProps) {
                 <td>
                   <span className="pelanggaran-poin">{item.poin}</span>
                 </td>
-                <td style={{ display: 'flex', gap: '8px' }}>
-                  <button className="btn-icon" onClick={() => handleDetail(item.id)}>
-                    <Eye size={16} />
-                  </button>
-                  <button className="btn-icon" onClick={() => {
-                    setSelectedItem(item);
-                    setIsEditOpen(true);
-                  }}>
-                    <Edit2 size={16} />
-                  </button>
-                  <button className="btn-icon" onClick={() => handleDelete(item.id)}>
-                    <Trash2 size={16} />
-                  </button>
+                <td className="p-4">
+                  <img
+                    src={getQRCodeUrl(item.id)}
+                    alt="QR"
+                    className="w-8 h-8"
+                  />
+                </td>
+                <td>
+                  <div style={{ display: 'flex', gap: '8px' }}>
+                    <button className="btn-icon" onClick={() => handleDetail(item.id)}>
+                      <Eye size={16} />
+                    </button>
+                    <button className="btn-icon" onClick={() => {
+                      setSelectedItem(item);
+                      setIsEditOpen(true);
+                    }}>
+                      <Edit2 size={16} />
+                    </button>
+                    <button className="btn-icon" onClick={() => handleDelete(item.id)}>
+                      <Trash2 size={16} />
+                    </button>
+                  </div>  
                 </td>
               </tr>
             ))}

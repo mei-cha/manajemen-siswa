@@ -12,8 +12,8 @@ import ExportTable from "@/components/pelanggaran/ExportTable";
 export default function PelanggaranPage() {
   const [dataPelanggaran, setDataPelanggaran] = useState<Pelanggaran[]>([]);
   const [loading, setLoading] = useState(true);
+  
 
-  // 🔥 FIX: cuma pakai SATU tanggal
   const [filter, setFilter] = useState({
     date: "",
     status: "all",
